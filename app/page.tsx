@@ -10,6 +10,7 @@ import { VisuallyHidden } from "@/components/visually-hidden";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { StickyContactButton } from "@/components/sticky-contact-button";
 import { MobileNavigation } from "@/components/mobile-navigation";
+import { ReadingSection } from "@/components/reading-section";
 
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         </section>
         <AboutSection />
         <ProjectsSection />
+        <ReadingSection />
         <ExperienceSection />
         <SkillsSection />
         <ContactSection />
