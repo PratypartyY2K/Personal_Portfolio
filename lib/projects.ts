@@ -1,7 +1,9 @@
 export type ProjectSlug =
   | "mapreduce-framework"
   | "fairshare"
-  | "holocron-timeline-engine";
+  | "holocron-timeline-engine"
+  | "agent-context-compaction"
+  | "acoustic-material-classification";
 
 export interface ProjectCardData {
   title: string;
@@ -52,7 +54,51 @@ export const projectCards: ProjectCardData[] = [
   },
   {
     featured: true,
-    label: "Featured Product",
+    label: "Featured Research",
+    title: "Agent Context Compaction",
+    punchline:
+      "Study of how repeated context compaction affects tool-using agents’ accuracy and information retention.",
+    proof:
+      "In a 54-condition fixed-history replay, compaction reduced estimated active context by about 87–90%, while exact fact visibility and completed final-task accuracy fell under the tested generation budget.",
+    bullets: [
+      "Added synchronous and asynchronous small-model compaction to a MiroFlow agent, with snapshot merging and evidence checks",
+      "Replayed six matched synthetic histories across zero to four compactions and measured context size, fact visibility, source quotations, and task completion",
+      "Separated the controlled retention results from exploratory GAIA runs and request-scheduling measurements",
+    ],
+    tech: [
+      "Python",
+      "LLM Agents",
+      "MiroFlow",
+      "Context Compaction",
+      "Evaluation",
+    ],
+    githubUrl: "https://github.com/PratypartyY2K/agent-context-compaction",
+    caseStudySlug: "agent-context-compaction",
+  },
+  {
+    title: "Acoustic Material Classification",
+    punchline:
+      "Research prototype using simulated and smartphone-recorded sound to classify materials.",
+    proof:
+      "Evaluated SVM and neural classifiers on COMSOL simulations and physical recordings; the current physical results use repeated views of the same objects, so generalization to new specimens remains untested.",
+    bullets: [
+      "Generated geometry-matched acoustic simulations for wood, steel, glass, and plastic and extracted channel-frequency-response features",
+      "Recorded reflected audio with two smartphones across receiver orientations and compared SVM with a CFR-based neural model",
+      "Tested simulation-to-recording adaptation and documented when transfer helped or hurt under different evaluation protocols",
+    ],
+    tech: [
+      "Python",
+      "COMSOL",
+      "Acoustics",
+      "SVM",
+      "PyTorch",
+      "Signal Processing",
+    ],
+    githubUrl:
+      "https://github.com/PratypartyY2K/material-classification-using-acoustics-and-ml",
+    caseStudySlug: "acoustic-material-classification",
+  },
+  {
     title: "FairShare",
     punchline:
       "Ledger-first expense tracker built for explainable balances, deterministic money handling, and safe retries.",
@@ -126,48 +172,6 @@ export const projectCards: ProjectCardData[] = [
     githubUrl: "https://github.com/PratypartyY2K/cake-gemm-hpc",
   },
   {
-    title: "Agent Context Compaction",
-    punchline:
-      "Study of how repeated context compaction affects tool-using agents’ accuracy and information retention.",
-    proof:
-      "In a 54-condition fixed-history replay, compaction reduced estimated active context by about 87–90%, while exact fact visibility and completed final-task accuracy fell under the tested generation budget.",
-    bullets: [
-      "Added synchronous and asynchronous small-model compaction to a MiroFlow agent, with snapshot merging and evidence checks",
-      "Replayed six matched synthetic histories across zero to four compactions and measured context size, fact visibility, source quotations, and task completion",
-      "Separated the controlled retention results from exploratory GAIA runs and request-scheduling measurements",
-    ],
-    tech: [
-      "Python",
-      "LLM Agents",
-      "MiroFlow",
-      "Context Compaction",
-      "Evaluation",
-    ],
-    githubUrl: "https://github.com/PratypartyY2K/agent-context-compaction",
-  },
-  {
-    title: "Acoustic Material Classification",
-    punchline:
-      "Research prototype using simulated and smartphone-recorded sound to classify materials.",
-    proof:
-      "Evaluated SVM and neural classifiers on COMSOL simulations and physical recordings; the current physical results use repeated views of the same objects, so generalization to new specimens remains untested.",
-    bullets: [
-      "Generated geometry-matched acoustic simulations for wood, steel, glass, and plastic and extracted channel-frequency-response features",
-      "Recorded reflected audio with two smartphones across receiver orientations and compared SVM with a CFR-based neural model",
-      "Tested simulation-to-recording adaptation and documented when transfer helped or hurt under different evaluation protocols",
-    ],
-    tech: [
-      "Python",
-      "COMSOL",
-      "Acoustics",
-      "SVM",
-      "PyTorch",
-      "Signal Processing",
-    ],
-    githubUrl:
-      "https://github.com/PratypartyY2K/material-classification-using-acoustics-and-ml",
-  },
-  {
     title: "Distributed Key-Value Store (ABD)",
     punchline:
       "Quorum-based key-value store comparing linearizable ABD against a blocking baseline.",
@@ -233,6 +237,102 @@ export const projectCards: ProjectCardData[] = [
 ];
 
 export const caseStudies: ProjectCaseStudy[] = [
+  {
+    slug: "agent-context-compaction",
+    title: "What does an agent lose when its context shrinks by 90%?",
+    eyebrow: "Agent Context Compaction · Research",
+    summary:
+      "Compacting a tool-using agent’s history cut its estimated active context by 87–90%. Under the tested generation budget, the agent also completed far fewer tasks correctly.",
+    whyItMatters:
+      "A short summary can preserve the gist of a tool response while dropping the number, source quotation, or calculation input the agent needs at the end. We measured those losses alongside the token savings.",
+    role:
+      "This team project extended MiroFlow with synchronous and asynchronous compaction and evaluated both modes using matched replays of tool histories.",
+    stack: ["Python", "MiroFlow", "MiroThinker-8B", "Qwen2.5-1.5B"],
+    impact: [
+      { label: "Estimated active history", value: "About 3,418 tokens before compaction and 355–433 afterward" },
+      { label: "Controlled evaluation", value: "54 replay conditions across six synthetic tool histories" },
+      { label: "Completed and correct", value: "6/6 final tasks with full history and 0–1/6 per compacted condition group" },
+    ],
+    architecture: [
+      "A smaller model summarizes the working history while preserving the original task. In synchronous mode, the agent waits for the summary before continuing.",
+      "Asynchronous mode summarizes a saved snapshot while the agent can take one additional turn. At commit, it verifies the saved prefix and keeps the messages added after the snapshot alongside the summary.",
+      "We replayed identical tool observations for each matched case across a no-compaction control and one to four scheduled compactions in each mode. The six histories covered shipment certification and laboratory auditing.",
+    ],
+    hardProblems: [
+      {
+        title: "Keeping the evidence needed for the final answer",
+        detail:
+          "The compactor checks whether included quotations match observed tool output. A valid quotation can still leave out a necessary fact, so we tracked exact values, source-style quotations, and pairs of inputs required for a calculation.",
+      },
+      {
+        title: "Distinguishing missing evidence from incomplete responses",
+        detail:
+          "Many standalone fact probes reached their 256-token output cap, including probes with full history. We measured visibility directly in the active context and scored final tasks separately, requiring a complete, parseable, fully correct JSON response within 1,024 generated tokens.",
+      },
+    ],
+    results: [
+      "All 24 directly recorded facts appeared in the full histories. After compaction, 15–18 of 24 remained visible as exact strings, depending on the schedule. The source-quotation proxy fell from 24/24 to 6/24 at every tested depth.",
+      "For each mode, the number of completed and correct final tasks across one, two, three, and four compactions was 1, 0, 1, and 0 out of six. The full-history control completed all six correctly.",
+      "Synchronous and asynchronous runs produced identical aggregate retention and accuracy results in this replay. Live scheduling latency remains a separate question.",
+    ],
+    reliability: [
+      "All scheduled compaction commits succeeded in the completed replay. Each matched case used the same ordered tool observations and ground truth.",
+      "The 54 conditions reuse six synthetic histories. Compaction count, checkpoint timing, and the evidence available at each checkpoint vary together, so the replay cannot isolate the effect of count alone.",
+    ],
+    tradeoffs: [
+      "The tested configuration traded large context savings for a sharp drop in completed, correct answers. I would evaluate a compaction policy against the evidence required by the final task and report completion alongside token savings.",
+      "A follow-up would vary checkpoint timing and output budget independently, then test retention and latency on live agent runs.",
+    ],
+    githubUrl: "https://github.com/PratypartyY2K/agent-context-compaction",
+  },
+  {
+    slug: "acoustic-material-classification",
+    title: "Can two phones tell what a surface is made of?",
+    eyebrow: "Acoustic Material Classification · Research",
+    summary:
+      "One phone played a known signal while a second recorded how it changed near a target. A neural classifier reached 94% accuracy across four classes at held-out receiver orientations using repeated recordings of the same objects.",
+    whyItMatters:
+      "A simulator can generate labeled acoustic data more cheaply than repeated physical measurements. The question was whether that data would actually improve a classifier trained on smartphone recordings.",
+    role:
+      "This team project built the simulation and recording pipelines, compared a support vector machine with a neural classifier, and evaluated when transferring from simulation helped or hurt.",
+    stack: ["Python", "COMSOL", "Signal Processing", "SVM", "PyTorch"],
+    impact: [
+      { label: "Simulation", value: "250 geometries with four materials and geometry-matched rigid references" },
+      { label: "Physical measurements", value: "125 recordings across five receiver orientations, including a no-object control" },
+      { label: "Held-out orientations", value: "94% neural classifier accuracy on four classes using the same objects" },
+    ],
+    architecture: [
+      "COMSOL modeled wood, steel, glass, and plastic. A rigid reference for each geometry helped reduce geometry-related variation in the simulated frequency response.",
+      "One smartphone played a chirp and broadband noise while the second recorded at five orientations. The transmitter and target stayed fixed. The physical dataset included wood, fridge metal, plastic, cloth, and a no-object control.",
+      "We aligned the recordings with the transmitted signal and estimated the channel frequency response, which describes how the measured setup changes the signal across frequencies. It includes direct sound, reflections, and the response of the speaker and microphone.",
+    ],
+    hardProblems: [
+      {
+        title: "Finding a useful signal in the room response",
+        detail:
+          "The no-object control still contained energy in the expected echo window. Broadband alignment improved repeatability, and features from the full channel outperformed features restricted to the presumed echo.",
+      },
+      {
+        title: "Making the simulation comparison fair",
+        detail:
+          "The transfer evaluation used three shared classes and treated the fridge surface as a provisional stand-in for steel. We compared models trained on recordings alone with models adapted from simulation using nested evaluation.",
+      },
+    ],
+    results: [
+      "On held-out simulation geometries, the support vector machine reached 93.50% accuracy and the neural classifier reached 87.83%. On held-out physical orientations, they reached 88% and 94%, respectively. The physical task used cloth in place of glass.",
+      "The main transfer protocol reduced neural accuracy from 91.11% to 78.22% in the original run and from 85.78% to 80.89% in the HPC reproduction. Weighted pooling of simulated and physical data did not improve the support vector machine.",
+      "The revised neural protocol moved from 87.11% with physical data alone to 86.67% with adaptation in the original run. In the HPC reproduction it moved from 88.44% to 90.22%. The direction changed across environments, and the cause remains unresolved.",
+    ],
+    reliability: [
+      "The HPC reproduction matched the original held-out simulation and four-class physical scores. Neural results average three training seeds.",
+      "Holding out receiver orientations tests a change in recording angle for the same objects. Generalization to new specimens or independent recording sessions remains untested.",
+    ],
+    tradeoffs: [
+      "The full-channel response was the strongest physical feature in this setup. It also carries information about the room, devices, and test objects, so its accuracy may change when those conditions change.",
+      "The next test would freeze the models, record independent specimens and sessions, and include physical glass samples so the evaluation can test both generalization and transfer on better-matched labels.",
+    ],
+    githubUrl: "https://github.com/PratypartyY2K/material-classification-using-acoustics-and-ml",
+  },
   {
     slug: "mapreduce-framework",
     title: "Distributed MapReduce Framework",
