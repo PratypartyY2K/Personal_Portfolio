@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { educationTimelineItems, experienceTimelineItems, type TimelineItem } from "./experience/ExperienceTimeline";
 import { iotPapers, readingGroups } from "./reading-section";
 import { skills } from "./skills-section";
+import { HolocronPreview } from "./holocron-preview";
 import { projectCards, type ProjectCardData, type ProjectCaseStudy } from "@/lib/projects";
 import styles from "./portfolio-redesign.module.css";
 
@@ -73,18 +74,29 @@ function ProjectList({ projects, showGitHub = false }: { projects: ProjectCardDa
 export function RedesignHome() {
   return (
     <>
-      <div className={styles.intro}>
-        <h1>Pratyush Kumar</h1>
-        <p className={styles.lead}>Backend and distributed systems engineer</p>
-        <p>At Enphase Energy, I helped reduce production integration failures by 25% on services supporting 5,500+ daily users.</p>
-        <div className={styles.actions}>
-          <Link href="/projects" className={styles.primary}>Explore my work</Link>
+      <div className={styles.hero}>
+        <div>
+          <h1>Hello there<span>.</span></h1>
+          <p className={styles.lead}>I’m Pratyush Kumar, a backend and distributed systems engineer.</p>
+          <p>I like figuring out why systems slow down. I also like Star Wars enough to build a graph engine for its timelines.</p>
+          <div className={styles.actions}>
+            <Link href="/projects" className={styles.primary}>Explore my work</Link>
+            <Link href="/experience">Experience</Link>
+          </div>
         </div>
+        <figure className={styles.skyline}>
+          <Image src="/pratyush-skyline.webp" alt="Pratyush in front of the Manhattan skyline" width={1440} height={1080} sizes="(max-width: 680px) 100vw, 495px" preload />
+          <figcaption>Manhattan skyline</figcaption>
+        </figure>
       </div>
       <section id="projects" aria-labelledby="featured-heading">
         <h2 id="featured-heading">Featured work</h2>
         <ProjectList projects={featured} />
         <Link href="/projects">All projects <span aria-hidden="true">→</span></Link>
+      </section>
+      <section className={styles.personalProject}>
+        <h2><Link href="/projects/holocron-timeline-engine">Holocron Timeline Engine <span aria-hidden="true">↗</span></Link></h2>
+        <p>What happens to a Star Wars timeline when you remove one event? Follow the consequences through the graph.</p>
       </section>
     </>
   );
@@ -108,14 +120,17 @@ export function RedesignProjects() {
 
 function Timeline({ items }: { items: TimelineItem[] }) {
   return (
-    <ul className={styles.rows}>
+    <ul className={`${styles.rows} ${styles.timeline}`}>
       {items.map((item) => (
         <li key={item.title}>
-          <h3>{item.title}</h3>
-          <p className={styles.meta}>{item.date}{item.location && ` · ${item.location}`}</p>
-          {item.impactLine && <p>{item.impactLine}</p>}
-          {item.impactLines?.map((line) => <p key={line}>{line}</p>)}
-          {item.highlights && <ul className={styles.bullets}>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
+          <p className={styles.meta}>{item.date}</p>
+          <div>
+            <h3>{item.title}</h3>
+            {item.location && <p className={styles.meta}>{item.location}</p>}
+            {item.impactLine && <p>{item.impactLine}</p>}
+            {item.impactLines?.map((line) => <p key={line}>{line}</p>)}
+            {item.highlights && <ul className={styles.bullets}>{item.highlights.map((line) => <li key={line}>{line}</li>)}</ul>}
+          </div>
         </li>
       ))}
     </ul>
@@ -146,6 +161,7 @@ export function RedesignSection({ section }: { section: keyof typeof sectionTitl
           <div>
             <p>I’m Pratyush, a software engineer focused on backend reliability, distributed systems, and performance. I like tracing a slow or unreliable system back to the part that actually needs to change.</p>
             <p>Previously, I worked on production services at Enphase Energy. I’m pursuing an MS in Computer Science at Penn State, where I’ve been exploring how to measure the performance and reliability of distributed systems and tool-using agents.</p>
+            <p>I’m a Star Wars fan. <Link href="/projects/holocron-timeline-engine">Holocron</Link> grew out of a question I wanted to explore for fun: what happens to a timeline when one event never takes place?</p>
           </div>
           <Image src="/self_portrait.webp" alt="Pratyush Kumar" width={200} height={200} />
         </div>
@@ -214,6 +230,7 @@ export function RedesignCaseStudy({ project }: { project: ProjectCaseStudy }) {
       <p>{project.whyItMatters}</p>
       <p>{project.role}</p>
       <p><a href={project.githubUrl}>View repository</a></p>
+      {project.slug === "holocron-timeline-engine" && <HolocronPreview />}
       <dl className={styles.results}>
         {project.impact.map(({ label, value }) => (
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>

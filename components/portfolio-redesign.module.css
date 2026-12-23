@@ -1,9 +1,11 @@
 .site {
-  --paper: #faf9f6;
-  --ink: #171e29;
-  --muted: #485565;
-  --rule: #d7dce1;
-  --link: #17477b;
+  --paper: #f7f4ea;
+  --ink: #17252e;
+  --muted: #465563;
+  --rule: #c5c4b8;
+  --link: #214e73;
+  --ochre: #844817;
+  --panel: #eee8da;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -14,11 +16,14 @@
 }
 
 .container {
-  width: min(100% - 2.5rem, 52rem);
+  width: min(100% - 2.5rem, 60rem);
   margin-inline: auto;
 }
 
-.header { border-bottom: 1px solid var(--rule); }
+.header {
+  border-top: .25rem solid var(--ochre);
+  border-bottom: 1px solid var(--rule);
+}
 .footer { border-top: 1px solid var(--rule); }
 
 .header .container,
@@ -42,7 +47,7 @@
 .site a:hover { color: var(--ink); }
 .header .homeLink { color: var(--ink); font-weight: 700; }
 
-.site :is(a, summary):focus-visible {
+.site :is(a, button, summary):focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 4px;
   border-radius: 2px;
@@ -68,7 +73,32 @@
 .main .lead { font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.45; color: var(--ink); }
 .main .meta { font-size: .875rem; }
 .main article > .meta { margin-block-start: 1.5rem; }
-.intro { padding-bottom: 1rem; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.3rem, 4vw, 2.75rem);
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8.2vw, 6rem);
+  font-weight: 850;
+  letter-spacing: -.085em;
+  line-height: .95;
+}
+.hero h1 span { color: var(--ochre); }
+.skyline {
+  background: var(--ink);
+  border: .35rem solid var(--ink);
+  border-radius: .25rem 1.25rem .25rem .25rem;
+  overflow: hidden;
+}
+.skyline img { display: block; width: 100%; height: auto; }
+.skyline figcaption {
+  padding: .3rem .5rem .15rem;
+  color: var(--paper);
+  font: .75rem/1.5 var(--font-mono, monospace);
+}
+.personalProject { border-top: 2px solid var(--ochre); padding-top: 1.2rem; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.4rem; }
 
 .actions .primary {
@@ -114,4 +144,38 @@
 .projectHeading > a {
   flex: none;
   font-size: .875rem;
+}
+
+.timeline > li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: .35rem 1.5rem;
+}
+.timeline > li > p { color: var(--ochre); font-family: var(--font-mono, monospace); }
+
+.holocron {
+  background: var(--panel);
+  border-top: 2px solid var(--ochre);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.eventChain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.eventChain li {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+.eventChain li[data-state] { border-color: var(--ochre); }
+.eventChain span { display: block; font-size: .875rem; color: var(--muted); }
+.eventChain li[data-state] span { color: var(--ochre); }
+.holocron button { min-height: 44px; }
+.holocron .actions { gap: .5rem 1rem; }
+
+@media (max-width: 680px) {
+  .hero, .timeline > li, .eventChain { grid-template-columns: 1fr; }
 }
