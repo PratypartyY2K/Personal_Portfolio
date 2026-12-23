@@ -26,6 +26,14 @@ const themeInitScript = `
   })();
 `;
 
+const redesignThemeInitScript = `
+  try {
+    if (window.localStorage.getItem("pk-redesign-theme") === "dark") {
+      document.documentElement.dataset.portfolioTheme = "dark";
+    }
+  } catch {}
+`;
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -58,7 +66,10 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
         {portfolioRedesign ? (
-          <RedesignShell>{children}</RedesignShell>
+          <>
+            <script dangerouslySetInnerHTML={{ __html: redesignThemeInitScript }} />
+            <RedesignShell>{children}</RedesignShell>
+          </>
         ) : (
           <>
             <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

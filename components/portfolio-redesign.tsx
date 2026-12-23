@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { educationTimelineItems, experienceTimelineItems, type TimelineItem } from "./experience/ExperienceTimeline";
 import { iotPapers, readingGroups } from "./reading-section";
 import { skills } from "./skills-section";
+import { RedesignThemeToggle } from "./redesign-theme-toggle";
 import { HolocronPreview } from "./holocron-preview";
 import { projectCards, type ProjectCardData, type ProjectCaseStudy } from "@/lib/projects";
 import styles from "./portfolio-redesign.module.css";
@@ -32,6 +33,7 @@ export function RedesignShell({ children }: { children: ReactNode }) {
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
           </nav>
+          <RedesignThemeToggle />
         </div>
       </header>
       <main className={`${styles.container} ${styles.main}`} id="main-content" tabIndex={-1}>
