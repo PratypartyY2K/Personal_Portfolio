@@ -15,13 +15,15 @@ export const educationTimelineItems: TimelineItem[] = [
     title: "The Pennsylvania State University — MS in Computer Science",
     location: "State College, PA",
     impactLines: [
-      "GPA: 3.7 / 4.0",
-      "Focus: Distributed systems, Computer Vision, Deep Learning, and High-Performance Computing",
+      "GPA: 3.79 / 4.0",
+      "Focus: Distributed systems, Inference Engineering, and High-Performance Computing",
     ],
     highlights: [
-      "Built depth across operating systems, computer architecture, and concurrent matrix computation with an emphasis on performance and hardware-aware systems design.",
-      "Expanded into computer vision and NLP through graduate coursework spanning vision-language models, deep learning for language, and advanced computer vision.",
-      "Applied that coursework in systems-heavy projects including a distributed MapReduce framework and a quorum-based key-value store.",
+      "Built a distributed C++ MapReduce engine and used EC2 benchmarks to trace a scaling bottleneck to lock contention in the reducer",
+      "Evaluated agent context compaction using controlled replays. Estimated active context shrank by 87–90%, while fewer final tasks completed correctly under the tested generation budget",
+      "Investigated acoustic material classification with COMSOL simulations and smartphone recordings, comparing model performance at held-out recording angles and testing transfer from simulation to real audio",
+      "Benchmarked matrix multiplication across OpenMP, CUDA, and cuBLAS, using roofline analysis to distinguish memory bandwidth limits from compute limits",
+      "Implemented linearizable reads and writes in a quorum-based C++ key-value store and measured tail latency under replica failures on EC2",
     ],
   },
   {
@@ -34,8 +36,8 @@ export const educationTimelineItems: TimelineItem[] = [
       "Focus: systems, networks, cryptography, and core computer science fundamentals",
     ],
     highlights: [
-      "Built a capstone around selective region and partial face-image encryption.",
-      "Coursework included algorithms, operating systems, database systems, computer networks, and data structures.",
+      "Built a capstone around selective region and partial face-image encryption",
+      "Coursework included algorithms, operating systems, database systems, computer networks, and data structures",
     ],
   },
 ];
@@ -57,10 +59,10 @@ export const experienceTimelineItems: TimelineItem[] = [
     title: "Penn State — Graduate Learning Assistant",
     location: "State College, PA",
     impactLine:
-      "Improved algorithmic proficiency for 60+ students by facilitating weekly lab sessions and real-time debugging support in C++ and MATLAB.",
+      "Improved algorithmic proficiency for 60+ students by facilitating weekly lab sessions and real-time debugging support in C++ and MATLAB",
     highlights: [
-      "Led guided problem-solving sessions that helped students debug faster and build stronger systems-programming intuition.",
-      "Provided structured feedback during labs and office hours to improve student confidence and assignment quality.",
+      "Led guided problem-solving sessions that helped students debug faster and build stronger systems-programming intuition",
+      "Provided structured feedback during labs and office hours to improve student confidence and assignment quality",
     ],
   },
   {
@@ -68,7 +70,7 @@ export const experienceTimelineItems: TimelineItem[] = [
     title: "Enphase Energy — Software Engineer",
     location: "Bangalore, India",
     impactLine:
-      "Reduced production integration failures by 25% by improving microservice reliability and applying TDD for systems serving 5,500+ daily users.",
+      "Reduced production integration failures by 25% by improving microservice reliability and applying TDD for systems serving 5,500+ daily users",
     tech: [
       "Java",
       "Ruby on Rails",
@@ -79,10 +81,10 @@ export const experienceTimelineItems: TimelineItem[] = [
       "RSpec",
     ],
     highlights: [
-      "Optimized API performance and SQL query efficiency by fixing bottlenecks surfaced through DataDog monitoring, reducing database load.",
-      "Decreased manual regression testing by 50% by integrating quality gates into Jenkins CI/CD and tightening engineering standards.",
-      "Reduced onboarding ramp-up time by 65% by automating legacy workflows and mentoring new engineers on production systems.",
-      "Contributed to global compliance features that helped support product expansion into European markets.",
+      "Optimized API performance and SQL query efficiency by fixing bottlenecks surfaced through DataDog monitoring, reducing database load",
+      "Decreased manual regression testing by 50% by integrating quality gates into Jenkins CI/CD and tightening engineering standards",
+      "Reduced onboarding ramp-up time by 65% by automating legacy workflows and mentoring new engineers on production systems",
+      "Contributed to global compliance features that helped support product expansion into European markets",
     ],
   },
   {
@@ -90,7 +92,7 @@ export const experienceTimelineItems: TimelineItem[] = [
     title: "Acies Consulting — Full-Stack Developer Intern",
     location: "Mumbai, India",
     impactLine:
-      "Built workflow automation and data tooling that accelerated financial operations and improved backend interoperability.",
+      "Built workflow automation and data tooling that accelerated financial operations and improved backend interoperability",
     tech: [
       "Django",
       "JavaScript",
@@ -102,9 +104,9 @@ export const experienceTimelineItems: TimelineItem[] = [
       "BeautifulSoup",
     ],
     highlights: [
-      "Accelerated financial workflow setup from 3 days to 30 minutes by building interactive JavaScript and AJAX components for data operations.",
-      "Architected pluggable backend connectors so users could route workloads across MySQL, PostgreSQL, and Redis targets.",
-      "Automated stock-metric documentation with a Python and BeautifulSoup scraping pipeline for Yahoo Finance data.",
+      "Accelerated financial workflow setup from 3 days to 30 minutes by building interactive JavaScript and AJAX components for data operations",
+      "Architected pluggable backend connectors so users could route workloads across MySQL, PostgreSQL, and Redis targets",
+      "Automated stock-metric documentation with a Python and BeautifulSoup scraping pipeline for Yahoo Finance data",
     ],
   },
 ];
