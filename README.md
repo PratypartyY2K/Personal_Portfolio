@@ -65,7 +65,7 @@ components/
   ui/                      Shared interface primitives
 lib/
   projects.ts              Project cards and case-study content
-public/                     Portrait, resume, and static assets
+public/                     Portrait and static assets
 ```
 
 ## Production build

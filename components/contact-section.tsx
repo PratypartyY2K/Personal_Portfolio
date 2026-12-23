@@ -68,10 +68,6 @@ export function ContactSection() {
               GitHub
             </a>
           </div>
-
-          <div className="mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-4 py-3 dark:border-slate-800/80 dark:bg-slate-950/30 sm:mt-8 sm:px-5 sm:py-4">
-            Resume available on request.
-          </div>
         </div>
       </div>
     </SectionContainer>
