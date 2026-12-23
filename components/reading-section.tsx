@@ -35,7 +35,7 @@ const systemsPapers = [
   },
 ];
 
-const readingGroups = [
+export const readingGroups = [
   { name: "ML systems", papers: systemsPapers },
   { name: "Inference and memory", papers: [
     {
@@ -155,7 +155,7 @@ const readingGroups = [
   ] },
 ];
 
-const iotPapers = [
+export const iotPapers = [
   {
     title: "FingerIO",
     subtitle: "Using Active Sonar for Fine-Grained Finger Tracking",

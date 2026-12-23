@@ -1,3 +1,5 @@
+import { RedesignCaseStudy } from "@/components/portfolio-redesign";
+import { portfolioRedesign } from "@/lib/portfolio-redesign";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -35,6 +37,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const project = caseStudyMap[slug as ProjectSlug];
 
   if (!project) notFound();
+  if (portfolioRedesign) return <RedesignCaseStudy project={project} />;
 
   return (
     <main className="site-grid min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">

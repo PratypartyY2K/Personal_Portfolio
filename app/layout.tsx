@@ -1,6 +1,8 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { RedesignShell } from "@/components/portfolio-redesign";
+import { portfolioRedesign } from "@/lib/portfolio-redesign";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const themeInitScript = `
@@ -51,12 +53,18 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${jetbrains.variable}`}
-      data-scroll-behavior="smooth"
+      data-scroll-behavior={portfolioRedesign ? undefined : "smooth"}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <ThemeProvider>{children}</ThemeProvider>
+        {portfolioRedesign ? (
+          <RedesignShell>{children}</RedesignShell>
+        ) : (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+            <ThemeProvider>{children}</ThemeProvider>
+          </>
+        )}
       </body>
     </html>
   );

@@ -84,3 +84,11 @@ The application can be deployed to any platform that supports Next.js. The proje
 - [Email](mailto:pratyushkum4@gmail.com)
 
 This repository contains my personal website and portfolio content. Please open an issue if you notice a bug or accessibility problem.
+
+## Redesign preview
+
+The current portfolio is the default. Set the server-side environment variable
+`PORTFOLIO_REDESIGN=true` before starting the dev server or building a preview
+deployment to enable the light, multi-page version. Unset it or set it to
+`false`, then restart development or rebuild and redeploy to restore the
+current design. Project case-study URLs are shared between both versions.

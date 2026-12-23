@@ -1,3 +1,5 @@
+import { RedesignHome } from "@/components/portfolio-redesign";
+import { portfolioRedesign } from "@/lib/portfolio-redesign";
 import { Hero } from "@/components/hero";
 import { ProjectsSection } from "@/components/projects/projects-section";
 import { ExperienceSection } from "@/components/experience-section";
@@ -13,6 +15,8 @@ import { MobileNavigation } from "@/components/mobile-navigation";
 import { ReadingSection } from "@/components/reading-section";
 
 export default function HomePage() {
+  if (portfolioRedesign) return <RedesignHome />;
+
   return (
     <>
       <Navbar />

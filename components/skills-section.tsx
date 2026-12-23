@@ -1,6 +1,6 @@
 import { SectionContainer } from "./section-container";
 
-const skills = {
+export const skills = {
   "Systems & Core Languages": {
     description:
       "The foundation I use for performance-sensitive systems, APIs, and application logic.",
