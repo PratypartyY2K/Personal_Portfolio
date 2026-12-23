@@ -253,3 +253,43 @@
 @media (prefers-reduced-motion: reduce) {
   .site a, .themeSaber::after { transition: none; }
 }
+
+.paperGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.paperCard {
+  border: 1px solid var(--rule);
+  border-radius: .25rem .85rem .25rem .25rem;
+  overflow: hidden;
+}
+
+.paperCover {
+  padding: 1rem;
+  background: var(--panel);
+  border-top: 3px solid var(--ochre);
+}
+
+.paperCover h3 { font-size: 1.22rem; }
+.paperCover p { margin-block: .3rem 0; font-size: .875rem; }
+.paperCover .paperTopic {
+  margin-block: 0 .45rem;
+  font: .75rem/1.4 var(--font-mono, monospace);
+}
+
+.paperBody { padding: .85rem 1rem 1rem; }
+.paperBody > p { margin-block-start: 0; }
+.paperBody details {
+  border-top: 1px solid var(--rule);
+  margin-top: .85rem;
+  padding-top: .65rem;
+}
+
+.paperBody summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.paperBody dl { margin-block: .55rem; }
+.paperBody dt { font-weight: 650; margin-top: .5rem; }
+.paperBody dd { color: var(--muted); }
+.paperLink { display: inline-block; margin-top: .75rem; font-weight: 650; font-size: .875rem; }

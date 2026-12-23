@@ -12,6 +12,15 @@ import styles from "./portfolio-redesign.module.css";
 const email = "mailto:pratyushkum4@gmail.com";
 const featured = projectCards.filter((project) => project.featured);
 
+type ReadingPaper = (typeof iotPapers)[number] & Partial<Pick<
+  (typeof readingGroups)[number]["papers"][number], "topic" | "idea" | "takeaway" | "question"
+>>;
+
+const readingShelves: { name: string; papers: ReadingPaper[] }[] = [
+  ...readingGroups,
+  { name: "IoT systems", papers: iotPapers },
+];
+
 export const sectionTitles = {
   experience: "Experience",
   about: "About",
@@ -184,28 +193,40 @@ export function RedesignSection({ section }: { section: keyof typeof sectionTitl
       )}
       {section === "reading" && (
         <>
-          {readingGroups.map((group) => (
+          {readingShelves.map((group) => (
             <section key={group.name}>
               <h2>{group.name}</h2>
-              <ul className={styles.rows}>
+              <ul className={styles.paperGrid}>
                 {group.papers.map((paper) => (
                   <li key={paper.title}>
-                    <h3><a href={paper.url}>{paper.title}</a></h3>
-                    <p>{paper.takeaway}</p>
-                    <details><summary>More notes</summary><p>{paper.idea}</p><p>{paper.question}</p></details>
+                    <article className={styles.paperCard}>
+                      <div className={styles.paperCover}>
+                        {paper.topic && <p className={styles.paperTopic}>{paper.topic}</p>}
+                        <h3><a href={paper.url}>{paper.title}</a></h3>
+                        <p>{paper.subtitle}</p>
+                      </div>
+                      <div className={styles.paperBody}>
+                        <p>{paper.summary}</p>
+                        {paper.idea && (
+                          <details>
+                            <summary>Reading notes</summary>
+                            <dl>
+                              <dt>Core idea</dt><dd>{paper.idea}</dd>
+                              <dt>Takeaway</dt><dd>{paper.takeaway}</dd>
+                              <dt>Open question</dt><dd>{paper.question}</dd>
+                            </dl>
+                          </details>
+                        )}
+                        <a className={styles.paperLink} href={paper.url} aria-label={`Read paper: ${paper.title}`}>
+                          Read paper <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </article>
                   </li>
                 ))}
               </ul>
             </section>
           ))}
-          <section>
-            <h2>IoT systems</h2>
-            <ul className={styles.rows}>
-              {iotPapers.map((paper) => (
-                <li key={paper.title}><h3><a href={paper.url}>{paper.title}</a></h3><p>{paper.summary}</p></li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
       {section === "contact" && (
