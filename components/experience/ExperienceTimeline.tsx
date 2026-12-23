@@ -20,7 +20,7 @@ export const educationTimelineItems: TimelineItem[] = [
     ],
     highlights: [
       "Built a distributed C++ MapReduce engine and used EC2 benchmarks to trace a scaling bottleneck to lock contention in the reducer",
-      "Evaluated agent context compaction using controlled replays. Estimated active context shrank by 87–90%, while fewer final tasks completed correctly under the tested generation budget",
+      "Evaluated agent context compaction using controlled replays. Estimated active context shrank by 87-90%, while fewer final tasks completed correctly under the tested generation budget",
       "Investigated acoustic material classification with COMSOL simulations and smartphone recordings, comparing model performance at held-out recording angles and testing transfer from simulation to real audio",
       "Benchmarked matrix multiplication across OpenMP, CUDA, and cuBLAS, using roofline analysis to distinguish memory bandwidth limits from compute limits",
       "Implemented linearizable reads and writes in a quorum-based C++ key-value store and measured tail latency under replica failures on EC2",
