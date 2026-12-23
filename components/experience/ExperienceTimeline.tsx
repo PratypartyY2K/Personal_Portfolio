@@ -42,7 +42,18 @@ export const educationTimelineItems: TimelineItem[] = [
 
 export const experienceTimelineItems: TimelineItem[] = [
   {
-    date: "Aug 2025 — Present",
+    date: "Aug 2026 — Dec 2026",
+    title: "Penn State — Graduate Teaching Assistant",
+    location: "State College, PA",
+    impactLine:
+      "Delivered lectures and led recitations for CMPSC 201 (C++ for Engineers)",
+    highlights: [
+      "Designed quizzes, exams, and assignments and wrote grading rubrics for each",
+      "Supervised a team of three learning assistants and coordinated grading and feedback for 100+ students",
+    ],
+  },
+  {
+    date: "Aug 2025 — May 2026",
     title: "Penn State — Graduate Learning Assistant",
     location: "State College, PA",
     impactLine:
@@ -105,14 +116,20 @@ interface TimelineListProps {
   onToggle: (itemId: string) => void;
 }
 
-export function TimelineList({ items, listId, openItem, onToggle }: TimelineListProps) {
+export function TimelineList({
+  items,
+  listId,
+  openItem,
+  onToggle,
+}: TimelineListProps) {
   return (
     <div className="space-y-8 lg:space-y-12">
       {items.map((item, index) => {
         const itemId = `${listId}-${index}`;
         const detailsId = `${itemId}-details`;
         const isOpen = openItem === itemId;
-        const detailCount = (item.description ? 1 : 0) + (item.highlights?.length ?? 0);
+        const detailCount =
+          (item.description ? 1 : 0) + (item.highlights?.length ?? 0);
         const hasDetails = detailCount > 0 || Boolean(item.tech?.length);
 
         const details = (
@@ -159,35 +176,35 @@ export function TimelineList({ items, listId, openItem, onToggle }: TimelineList
             key={item.title}
             className="relative border-l border-slate-200 pl-6 dark:border-slate-700"
           >
-          <div className="accent-dot absolute -left-[7px] top-2 h-3 w-3 rounded-full" />
+            <div className="accent-dot absolute -left-[7px] top-2 h-3 w-3 rounded-full" />
 
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {item.date}
-          </p>
-          <h3 className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
-            {item.title}
-          </h3>
-          {item.location ? (
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {item.location}
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              {item.date}
             </p>
-          ) : null}
+            <h3 className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
+              {item.title}
+            </h3>
+            {item.location ? (
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                {item.location}
+              </p>
+            ) : null}
 
-          {item.impactLine ? (
-            <p className="mt-3 text-[13px] font-semibold leading-6 text-slate-700 dark:text-slate-200">
-              {item.impactLine}
-            </p>
-          ) : null}
+            {item.impactLine ? (
+              <p className="mt-3 text-[13px] font-semibold leading-6 text-slate-700 dark:text-slate-200">
+                {item.impactLine}
+              </p>
+            ) : null}
 
-          {item.impactLines && item.impactLines.length ? (
-            <p className="mt-3 text-[13px] font-semibold leading-6 text-slate-700 dark:text-slate-200">
-              {item.impactLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </p>
-          ) : null}
+            {item.impactLines && item.impactLines.length ? (
+              <p className="mt-3 text-[13px] font-semibold leading-6 text-slate-700 dark:text-slate-200">
+                {item.impactLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+            ) : null}
 
             {hasDetails ? (
               <>
