@@ -37,8 +37,10 @@ export const projectCards: ProjectCardData[] = [
     featured: true,
     label: "Featured System",
     title: "Distributed MapReduce Framework",
-    punchline: "C++ MapReduce engine deployed on EC2 with custom shuffle and performance tuning.",
-    proof: "Identified and explained the reducer lock bottleneck behind major non-barrier slowdowns during AWS performance sweeps.",
+    punchline:
+      "C++ MapReduce engine deployed on EC2 with custom shuffle and performance tuning.",
+    proof:
+      "Identified and explained the reducer lock bottleneck behind major non-barrier slowdowns during AWS performance sweeps.",
     bullets: [
       "Built a distributed execution pipeline with mapper coordination, reducer services, and HDFS-backed output handling",
       "Implemented custom TCP shuffle with Protobuf serialization, bounded buffers, and optional barrier-based backpressure",
@@ -52,46 +54,69 @@ export const projectCards: ProjectCardData[] = [
     featured: true,
     label: "Featured Product",
     title: "FairShare",
-    punchline: "Ledger-first expense tracker built for explainable balances, deterministic money handling, and safe retries.",
-    proof: "Designed the system around persisted ledger effects, event history, and idempotent settlement confirmation instead of opaque balance calculators.",
+    punchline:
+      "Ledger-first expense tracker built for explainable balances, deterministic money handling, and safe retries.",
+    proof:
+      "Designed the system around persisted ledger effects, event history, and idempotent settlement confirmation instead of opaque balance calculators.",
     bullets: [
       "Built a Spring Boot backend and Next.js frontend for groups, expenses, ledgers, settlements, and history views",
       "Implemented equal, exact, percentage, and share-based splits with stable leftover-cent assignment and scale-2 money rules",
       "Added idempotent expense creation and settlement confirmation so retries cannot double-apply financially sensitive writes",
     ],
-    tech: ["Java", "Spring Boot", "PostgreSQL", "Next.js", "TypeScript", "Ledger Design"],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "Ledger Design",
+    ],
     githubUrl: "https://github.com/PratypartyY2K/faireshare-mono-repo",
     caseStudySlug: "fairshare",
   },
   {
     title: "Holocron Timeline Engine",
-    punchline: "Graph-backed timeline system for causal traversal, break simulation, and world-state reconstruction.",
-    proof: "Structured the backend around Neo4j traversals, chronology normalization, and request-scoped simulation logic instead of a shared in-memory graph.",
+    punchline:
+      "Graph-backed timeline system for causal traversal, break simulation, and world-state reconstruction.",
+    proof:
+      "Structured the backend around Neo4j traversals, chronology normalization, and request-scoped simulation logic instead of a shared in-memory graph.",
     bullets: [
       "Built a FastAPI backend, Next.js frontend, and Neo4j graph store to model events, entities, and causal dependencies",
       "Implemented what-if break simulation that propagates invalidation through downstream dependencies in topological order",
       "Reconstructed pre-event world state by replaying curated mutation history with checkpoints to reduce repeated replay cost",
     ],
-    tech: ["FastAPI", "Next.js", "Neo4j", "Python", "TypeScript", "Graph Traversal"],
+    tech: [
+      "FastAPI",
+      "Next.js",
+      "Neo4j",
+      "Python",
+      "TypeScript",
+      "Graph Traversal",
+    ],
     githubUrl: "https://github.com/PratypartyY2K/Holocron-Timeline-Engine",
     caseStudySlug: "holocron-timeline-engine",
   },
   {
     title: "Faithful Clinical Summarization",
-    punchline: "Clinical summarization pipeline that evaluates generated discharge notes through atomic claim verification.",
-    proof: "Improved every reported overlap metric through narrative-only target filtering and built claim-level support, contradiction, and disagreement analysis beyond ROUGE alone.",
+    punchline:
+      "Clinical summarization pipeline that evaluates generated discharge notes through atomic claim verification.",
+    proof:
+      "Improved every reported overlap metric through narrative-only target filtering and built claim-level support, contradiction, and disagreement analysis beyond ROUGE alone.",
     bullets: [
       "Built an end-to-end MIMIC-III pipeline for ingestion, preprocessing, QLoRA summarizer training, and full-model evaluation",
       "Trained an NLI-style verifier to classify atomic claims as entailed, contradicted, or unsupported by the source note",
       "Compared ROUGE and BERTScore with claim-level faithfulness metrics and added a human-annotation workflow for validation",
     ],
     tech: ["Python", "PyTorch", "QLoRA", "Gemma", "DeBERTa", "MIMIC-III"],
-    githubUrl: "https://github.com/PratypartyY2K/faithful-clinical-summarization",
+    githubUrl:
+      "https://github.com/PratypartyY2K/faithful-clinical-summarization",
   },
   {
     title: "Communication-Avoiding GEMM",
-    punchline: "CPU and GPU matrix-multiplication study spanning cache-aware OpenMP, tiled CUDA execution, cuBLAS, and roofline analysis.",
-    proof: "Measured about 15 TFLOP/s with cuBLAS and showed how tile size, launch overhead, cache behavior, and arithmetic intensity shape performance.",
+    punchline:
+      "CPU and GPU matrix-multiplication study spanning cache-aware OpenMP, tiled CUDA execution, cuBLAS, and roofline analysis.",
+    proof:
+      "Measured about 15 TFLOP/s with cuBLAS and showed how tile size, launch overhead, cache behavior, and arithmetic intensity shape performance.",
     bullets: [
       "Implemented naive and blocked CPU GEMM, a CAKE-inspired tiled GPU path, and a cuBLAS performance baseline",
       "Benchmarked thread scaling and tile sensitivity across matrices up to 16,384 × 16,384 on an NVIDIA RTX A4500",
@@ -101,9 +126,53 @@ export const projectCards: ProjectCardData[] = [
     githubUrl: "https://github.com/PratypartyY2K/cake-gemm-hpc",
   },
   {
+    title: "Agent Context Compaction",
+    punchline:
+      "Study of how repeated context compaction affects tool-using agents’ accuracy and information retention.",
+    proof:
+      "In a 54-condition fixed-history replay, compaction reduced estimated active context by about 87–90%, while exact fact visibility and completed final-task accuracy fell under the tested generation budget.",
+    bullets: [
+      "Added synchronous and asynchronous small-model compaction to a MiroFlow agent, with snapshot merging and evidence checks",
+      "Replayed six matched synthetic histories across zero to four compactions and measured context size, fact visibility, source quotations, and task completion",
+      "Separated the controlled retention results from exploratory GAIA runs and request-scheduling measurements",
+    ],
+    tech: [
+      "Python",
+      "LLM Agents",
+      "MiroFlow",
+      "Context Compaction",
+      "Evaluation",
+    ],
+    githubUrl: "https://github.com/PratypartyY2K/agent-context-compaction",
+  },
+  {
+    title: "Acoustic Material Classification",
+    punchline:
+      "Research prototype using simulated and smartphone-recorded sound to classify materials.",
+    proof:
+      "Evaluated SVM and neural classifiers on COMSOL simulations and physical recordings; the current physical results use repeated views of the same objects, so generalization to new specimens remains untested.",
+    bullets: [
+      "Generated geometry-matched acoustic simulations for wood, steel, glass, and plastic and extracted channel-frequency-response features",
+      "Recorded reflected audio with two smartphones across receiver orientations and compared SVM with a CFR-based neural model",
+      "Tested simulation-to-recording adaptation and documented when transfer helped or hurt under different evaluation protocols",
+    ],
+    tech: [
+      "Python",
+      "COMSOL",
+      "Acoustics",
+      "SVM",
+      "PyTorch",
+      "Signal Processing",
+    ],
+    githubUrl:
+      "https://github.com/PratypartyY2K/material-classification-using-acoustics-and-ml",
+  },
+  {
     title: "Distributed Key-Value Store (ABD)",
-    punchline: "Quorum-based key-value store comparing linearizable ABD against a blocking baseline.",
-    proof: "Benchmarked crash scenarios across 1, 3, and 5 replicas with latency instrumentation for concurrent workloads.",
+    punchline:
+      "Quorum-based key-value store comparing linearizable ABD against a blocking baseline.",
+    proof:
+      "Benchmarked crash scenarios across 1, 3, and 5 replicas with latency instrumentation for concurrent workloads.",
     bullets: [
       "Implemented ABD read and write flows with timestamped values, majority quorums, and write-back for linearizable reads",
       "Built replica and client services in C++ with gRPC and Protobuf plus a threaded load generator for mixed workloads",
@@ -114,8 +183,10 @@ export const projectCards: ProjectCardData[] = [
   },
   {
     title: "App-Aware Clipboard Manager",
-    punchline: "Privacy-first macOS clipboard manager designed around correctness instead of feature bloat.",
-    proof: "Focused on deterministic clipboard capture, app attribution, and privacy controls rather than superficial UI features.",
+    punchline:
+      "Privacy-first macOS clipboard manager designed around correctness instead of feature bloat.",
+    proof:
+      "Focused on deterministic clipboard capture, app attribution, and privacy controls rather than superficial UI features.",
     bullets: [
       "Built event-driven clipboard capture in PyQt6 with source-app attribution, dedupe logic, and protections against feedback loops",
       "Added secret-safe defaults, token heuristics, per-app history, and optional SQLite persistence with WAL mode",
@@ -126,20 +197,31 @@ export const projectCards: ProjectCardData[] = [
   },
   {
     title: "InstructBLIP Image Captioning",
-    punchline: "Vision-language experimentation toolkit for zero-shot evaluation and parameter-efficient Flickr8k fine-tuning.",
-    proof: "Built reproducible zero-shot and QLoRA evaluation paths with multiple decoding strategies and standard caption-quality metrics.",
+    punchline:
+      "Vision-language experimentation toolkit for zero-shot evaluation and parameter-efficient Flickr8k fine-tuning.",
+    proof:
+      "Built reproducible zero-shot and QLoRA evaluation paths with multiple decoding strategies and standard caption-quality metrics.",
     bullets: [
       "Fine-tuned InstructBLIP with 4-bit NF4 quantization and LoRA adapters on the Flickr8k Karpathy split",
       "Implemented greedy and beam-search evaluation with BLEU, ROUGE-L, CIDEr, and optional SPICE scoring",
       "Added COCO-format exports and qualitative comparisons between generated and reference captions",
     ],
-    tech: ["Python", "InstructBLIP", "QLoRA", "PyTorch", "Flickr8k", "COCO Eval"],
+    tech: [
+      "Python",
+      "InstructBLIP",
+      "QLoRA",
+      "PyTorch",
+      "Flickr8k",
+      "COCO Eval",
+    ],
     githubUrl: "https://github.com/PratypartyY2K/InstructBLIP_Improvement",
   },
   {
     title: "AR Object Rendering Pipeline",
-    punchline: "Computer-vision pipeline that reconstructs a scene, finds a dominant plane, and renders a 3D object into video.",
-    proof: "Implemented the geometry pipeline from plane fitting and coordinate-frame estimation through camera projection and frame-by-frame compositing.",
+    punchline:
+      "Computer-vision pipeline that reconstructs a scene, finds a dominant plane, and renders a 3D object into video.",
+    proof:
+      "Implemented the geometry pipeline from plane fitting and coordinate-frame estimation through camera projection and frame-by-frame compositing.",
     bullets: [
       "Parsed COLMAP reconstruction outputs and implemented RANSAC plane fitting from scratch over the sparse 3D point cloud",
       "Estimated a plane-aligned coordinate frame and transformed an icosahedron into the reconstructed scene",
@@ -162,9 +244,19 @@ export const caseStudies: ProjectCaseStudy[] = [
     role: "Designed and implemented the framework end to end as part of graduate systems work, including evaluation across multiple cluster and buffer configurations.",
     stack: ["C++", "gRPC", "Protobuf", "AWS EC2", "HDFS", "pthreads"],
     impact: [
-      { label: "Throughput", value: "7x improvement after isolating reducer lock contention" },
-      { label: "Deployment", value: "Distributed across EC2 mapper, reducer, and master nodes" },
-      { label: "Key insight", value: "More mapper concurrency slowed the job once the reducer became the bottleneck" },
+      {
+        label: "Throughput",
+        value: "7x improvement after isolating reducer lock contention",
+      },
+      {
+        label: "Deployment",
+        value: "Distributed across EC2 mapper, reducer, and master nodes",
+      },
+      {
+        label: "Key insight",
+        value:
+          "More mapper concurrency slowed the job once the reducer became the bottleneck",
+      },
     ],
     architecture: [
       "A master node coordinates workers and reducer instances over gRPC and loads runtime cluster configuration.",
@@ -214,11 +306,29 @@ export const caseStudies: ProjectCaseStudy[] = [
     whyItMatters:
       "Most expense apps stop at balances. I wanted a system that could explain every balance, preserve history, and avoid corrupting money movement when clients retry requests.",
     role: "Built the product architecture across a Spring Boot backend and Next.js frontend, with the backend centered on ledger effects, settlement flows, and explainability.",
-    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "Next.js", "TypeScript"],
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Flyway",
+      "Next.js",
+      "TypeScript",
+    ],
     impact: [
-      { label: "Money handling", value: "Deterministic scale-2 rounding with stable leftover-cent assignment" },
-      { label: "Safety", value: "Idempotent expense creation and settlement confirmation" },
-      { label: "Auditability", value: "Expense lifecycle events and confirmed transfers retained for explanation and history" },
+      {
+        label: "Money handling",
+        value:
+          "Deterministic scale-2 rounding with stable leftover-cent assignment",
+      },
+      {
+        label: "Safety",
+        value: "Idempotent expense creation and settlement confirmation",
+      },
+      {
+        label: "Auditability",
+        value:
+          "Expense lifecycle events and confirmed transfers retained for explanation and history",
+      },
     ],
     architecture: [
       "The backend stores groups, expenses, participant shares, ledger entries, confirmed transfers, and a thin event trail rather than treating balances as mutable standalone values.",
@@ -270,9 +380,21 @@ export const caseStudies: ProjectCaseStudy[] = [
     role: "Built the full stack across a Next.js frontend, FastAPI backend, and Neo4j graph store, including traversal, validation, simulation, and replay logic.",
     stack: ["FastAPI", "Python", "Neo4j", "Next.js", "TypeScript", "Docker"],
     impact: [
-      { label: "Core model", value: "Events as nodes, causal links as edges, state change represented through mutation relationships" },
-      { label: "Simulation", value: "What-if break propagation through downstream dependencies in topological order" },
-      { label: "Replay", value: "Universe state rebuilt from baseline state plus ordered prior mutations" },
+      {
+        label: "Core model",
+        value:
+          "Events as nodes, causal links as edges, state change represented through mutation relationships",
+      },
+      {
+        label: "Simulation",
+        value:
+          "What-if break propagation through downstream dependencies in topological order",
+      },
+      {
+        label: "Replay",
+        value:
+          "Universe state rebuilt from baseline state plus ordered prior mutations",
+      },
     ],
     architecture: [
       "The frontend is a thin client over REST endpoints that render timelines, graph views, and simulation states.",
@@ -316,5 +438,5 @@ export const caseStudies: ProjectCaseStudy[] = [
 ];
 
 export const caseStudyMap = Object.fromEntries(
-  caseStudies.map((project) => [project.slug, project])
+  caseStudies.map((project) => [project.slug, project]),
 ) as Record<ProjectSlug, ProjectCaseStudy>;
