@@ -103,3 +103,15 @@
 
 .results dt { font-weight: 650; }
 .results dd { color: var(--muted); }
+
+.projectHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.projectHeading > a {
+  flex: none;
+  font-size: .875rem;
+}

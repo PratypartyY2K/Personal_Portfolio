@@ -6,37 +6,74 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { caseStudies, caseStudyMap, type ProjectSlug } from "@/lib/projects";
+import { caseStudyMap, projectCards, projectReviewMap, type ProjectSlug } from "@/lib/projects";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return caseStudies.map((project) => ({ slug: project.slug }));
+  return projectCards.map((project) => ({ slug: project.caseStudySlug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudyMap[slug as ProjectSlug];
+  const card = projectCards.find((item) => item.caseStudySlug === slug);
+  const project = card && caseStudyMap[card.caseStudySlug];
 
-  if (!project) {
+  if (!card) {
     return {
       title: "Project Not Found | Pratyush Kumar",
     };
   }
 
   return {
-    title: `${project.title} | Pratyush Kumar`,
-    description: project.summary,
+    title: `${project?.title ?? card.title} | Pratyush Kumar`,
+    description: project?.summary ?? card.punchline,
   };
 }
 
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = caseStudyMap[slug as ProjectSlug];
+  const card = projectCards.find((item) => item.caseStudySlug === slug);
+  if (!card) notFound();
+  const project = caseStudyMap[card.caseStudySlug];
 
-  if (!project) notFound();
+  if (!project) {
+    const review = projectReviewMap[slug as ProjectSlug];
+    if (!review) notFound();
+
+    const overview = (
+      <article className="max-w-3xl space-y-6">
+        <Link href={portfolioRedesign ? "/projects" : "/#projects"}>← All projects</Link>
+        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{card.title}</h1>
+        <p className="text-lg">{card.punchline}</p>
+        <p>{review.whyItMatters}</p>
+        <section>
+          <h2 className="text-xl font-semibold">Technical approach</h2>
+          <p>{card.tech.join(" · ")}</p>
+          <ul className="list-disc space-y-2 pl-5">
+            {card.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2 className="text-xl font-semibold">Results</h2>
+          {review.results.map((line) => <p key={line}>{line}</p>)}
+        </section>
+        <section>
+          <h2 className="text-xl font-semibold">Tradeoffs</h2>
+          {review.tradeoffs.map((line) => <p key={line}>{line}</p>)}
+        </section>
+        <a className="inline-flex items-center gap-2" href={card.githubUrl}>
+          <Github size={16} aria-hidden="true" /> View on GitHub
+        </a>
+      </article>
+    );
+
+    return portfolioRedesign ? overview : (
+      <main className="mx-auto max-w-[90rem] px-4 py-20 sm:px-8">{overview}</main>
+    );
+  }
   if (portfolioRedesign) return <RedesignCaseStudy project={project} />;
 
   return (

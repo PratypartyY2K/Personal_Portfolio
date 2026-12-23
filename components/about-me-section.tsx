@@ -75,7 +75,7 @@ export function AboutSection() {
               {[
                 { value: "5,500+", label: "users supported through production IoT systems" },
                 { value: "25%", label: "fewer integration failures at Enphase" },
-                { value: "7x", label: "throughput improvement in C++ systems work" },
+                { value: "38s → 6s", label: "MapReduce benchmark with the barrier enabled" },
                 { value: "MSCS", label: "focus on backend systems and distributed systems" },
               ].map((item) => (
                 <div

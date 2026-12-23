@@ -49,18 +49,19 @@ export function RedesignShell({ children }: { children: ReactNode }) {
   );
 }
 
-function ProjectList({ projects }: { projects: ProjectCardData[] }) {
+function ProjectList({ projects, showGitHub = false }: { projects: ProjectCardData[]; showGitHub?: boolean }) {
   return (
     <ul className={styles.rows}>
       {projects.map((project) => (
         <li key={project.title}>
-          <h3>
-            {project.caseStudySlug ? (
+          <div className={styles.projectHeading}>
+            <h3>
               <Link href={`/projects/${project.caseStudySlug}`}>{project.title}</Link>
-            ) : (
-              <a href={project.githubUrl}>{project.title}</a>
+            </h3>
+            {showGitHub && (
+              <a href={project.githubUrl} aria-label={`${project.title} on GitHub`}>GitHub</a>
             )}
-          </h3>
+          </div>
           <p>{project.punchline}</p>
           {project.featured && <p className={styles.proof}>{project.proof}</p>}
         </li>
@@ -95,11 +96,11 @@ export function RedesignProjects() {
       <h1>Projects</h1>
       <section aria-labelledby="featured-heading">
         <h2 id="featured-heading">Featured work</h2>
-        <ProjectList projects={featured} />
+        <ProjectList projects={featured} showGitHub />
       </section>
       <section aria-labelledby="more-heading">
         <h2 id="more-heading">More projects</h2>
-        <ProjectList projects={projectCards.filter((project) => !project.featured)} />
+        <ProjectList projects={projectCards.filter((project) => !project.featured)} showGitHub />
       </section>
     </>
   );

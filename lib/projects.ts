@@ -3,7 +3,13 @@ export type ProjectSlug =
   | "fairshare"
   | "holocron-timeline-engine"
   | "agent-context-compaction"
-  | "acoustic-material-classification";
+  | "acoustic-material-classification"
+  | "faithful-clinical-summarization"
+  | "communication-avoiding-gemm"
+  | "distributed-key-value-store"
+  | "app-aware-clipboard"
+  | "instructblip-image-captioning"
+  | "ar-object-rendering-pipeline";
 
 export interface ProjectCardData {
   title: string;
@@ -14,7 +20,7 @@ export interface ProjectCardData {
   bullets: string[];
   tech: string[];
   githubUrl: string;
-  caseStudySlug?: ProjectSlug;
+  caseStudySlug: ProjectSlug;
 }
 
 export interface ProjectCaseStudy {
@@ -145,17 +151,18 @@ export const projectCards: ProjectCardData[] = [
   {
     title: "Faithful Clinical Summarization",
     punchline:
-      "Clinical summarization pipeline that evaluates generated discharge notes through atomic claim verification.",
+      "Discharge-note summarization pipeline with a separate claim-level evaluation workflow.",
     proof:
       "Improved every reported overlap metric through narrative-only target filtering and built claim-level support, contradiction, and disagreement analysis beyond ROUGE alone.",
     bullets: [
-      "Built an end-to-end MIMIC-III pipeline for ingestion, preprocessing, QLoRA summarizer training, and full-model evaluation",
-      "Trained an NLI-style verifier to classify atomic claims as entailed, contradicted, or unsupported by the source note",
-      "Compared ROUGE and BERTScore with claim-level faithfulness metrics and added a human-annotation workflow for validation",
+      "The pipeline ingests and preprocesses MIMIC-III notes, trains the summarizer with QLoRA, and evaluates generated summaries",
+      "A separate workflow trains a verifier to label individual claims as supported, contradicted, or unsupported by the source note",
+      "The evaluation compares ROUGE and BERTScore with claim-level metrics and supports human annotation",
     ],
     tech: ["Python", "PyTorch", "QLoRA", "Gemma", "DeBERTa", "MIMIC-III"],
     githubUrl:
       "https://github.com/PratypartyY2K/faithful-clinical-summarization",
+    caseStudySlug: "faithful-clinical-summarization",
   },
   {
     title: "Communication-Avoiding GEMM",
@@ -164,12 +171,13 @@ export const projectCards: ProjectCardData[] = [
     proof:
       "Measured about 15 TFLOP/s with cuBLAS and showed how tile size, launch overhead, cache behavior, and arithmetic intensity shape performance.",
     bullets: [
-      "Implemented naive and blocked CPU GEMM, a CAKE-inspired tiled GPU path, and a cuBLAS performance baseline",
-      "Benchmarked thread scaling and tile sensitivity across matrices up to 16,384 × 16,384 on an NVIDIA RTX A4500",
-      "Used bandwidth measurements and roofline analysis to explain memory-bound CPU behavior and compute-bound GPU execution",
+      "The benchmark compares naive and blocked CPU GEMM, a CAKE-inspired tiled GPU path, and a cuBLAS baseline",
+      "The benchmark varies thread count and tile size for matrices up to 16,384 × 16,384, using an NVIDIA RTX A4500 for GPU runs",
+      "Roofline analysis uses bandwidth measurements to distinguish memory-bound CPU behavior from compute-bound GPU execution",
     ],
     tech: ["CUDA", "C++", "cuBLAS", "OpenMP", "CMake", "Roofline Analysis"],
     githubUrl: "https://github.com/PratypartyY2K/cake-gemm-hpc",
+    caseStudySlug: "communication-avoiding-gemm",
   },
   {
     title: "Distributed Key-Value Store (ABD)",
@@ -178,26 +186,28 @@ export const projectCards: ProjectCardData[] = [
     proof:
       "Benchmarked crash scenarios across 1, 3, and 5 replicas with latency instrumentation for concurrent workloads.",
     bullets: [
-      "Implemented ABD read and write flows with timestamped values, majority quorums, and write-back for linearizable reads",
-      "Built replica and client services in C++ with gRPC and Protobuf plus a threaded load generator for mixed workloads",
-      "Automated crash experiments across 1, 3, and 5 replicas on EC2 and recorded p50, p95, and p99 latency under failure",
+      "The ABD protocol uses timestamped values and majority quorums. Reads write the latest value back to a quorum",
+      "The C++ client and replicas communicate over gRPC with Protobuf. A threaded load generator drives mixed read and write workloads",
+      "The EC2 benchmark runs crash experiments across replica configurations and records p50, p95, and p99 latency",
     ],
     tech: ["C++", "gRPC", "Protobuf", "ABD Algorithm", "Distributed Systems"],
     githubUrl: "https://github.com/PratypartyY2K/distributed-key-value-store",
+    caseStudySlug: "distributed-key-value-store",
   },
   {
     title: "App-Aware Clipboard Manager",
     punchline:
-      "Privacy-first macOS clipboard manager designed around correctness instead of feature bloat.",
+      "Clipboard history organized by source app, with sensitive-data controls and opt-in storage.",
     proof:
       "Focused on deterministic clipboard capture, app attribution, and privacy controls rather than superficial UI features.",
     bullets: [
-      "Built event-driven clipboard capture in PyQt6 with source-app attribution, dedupe logic, and protections against feedback loops",
-      "Added secret-safe defaults, token heuristics, per-app history, and optional SQLite persistence with WAL mode",
-      "Structured the app for testing with CI, coverage reporting, and deterministic UI actions while history updates in real time",
+      "PyQt6 captures clipboard changes as events. The app attributes clips to their source, deduplicates entries, and guards against feedback loops",
+      "The app groups clips by source, applies heuristics to sensitive tokens, and optionally persists history in SQLite",
+      "Automated tests cover capture, persistence, and UI interactions. CI reports coverage",
     ],
     tech: ["Python", "PyQt6", "SQLite", "pytest", "GitHub Actions"],
     githubUrl: "https://github.com/PratypartyY2K/app-aware-clipboard",
+    caseStudySlug: "app-aware-clipboard",
   },
   {
     title: "InstructBLIP Image Captioning",
@@ -206,9 +216,9 @@ export const projectCards: ProjectCardData[] = [
     proof:
       "Built reproducible zero-shot and QLoRA evaluation paths with multiple decoding strategies and standard caption-quality metrics.",
     bullets: [
-      "Fine-tuned InstructBLIP with 4-bit NF4 quantization and LoRA adapters on the Flickr8k Karpathy split",
-      "Implemented greedy and beam-search evaluation with BLEU, ROUGE-L, CIDEr, and optional SPICE scoring",
-      "Added COCO-format exports and qualitative comparisons between generated and reference captions",
+      "The training pipeline fine-tunes InstructBLIP on the Flickr8k Karpathy split using 4-bit NF4 quantization and LoRA adapters",
+      "The evaluator compares greedy and beam-search decoding using BLEU, ROUGE-L, CIDEr, and optional SPICE scoring",
+      "The toolkit exports captions in COCO format and supports side-by-side comparisons with reference captions",
     ],
     tech: [
       "Python",
@@ -219,6 +229,7 @@ export const projectCards: ProjectCardData[] = [
       "COCO Eval",
     ],
     githubUrl: "https://github.com/PratypartyY2K/InstructBLIP_Improvement",
+    caseStudySlug: "instructblip-image-captioning",
   },
   {
     title: "AR Object Rendering Pipeline",
@@ -227,16 +238,17 @@ export const projectCards: ProjectCardData[] = [
     proof:
       "Implemented the geometry pipeline from plane fitting and coordinate-frame estimation through camera projection and frame-by-frame compositing.",
     bullets: [
-      "Parsed COLMAP reconstruction outputs and implemented RANSAC plane fitting from scratch over the sparse 3D point cloud",
-      "Estimated a plane-aligned coordinate frame and transformed an icosahedron into the reconstructed scene",
-      "Projected the mesh through recovered camera poses, rasterized faces with depth ordering, and produced the final AR video",
+      "The pipeline reads COLMAP reconstruction outputs and fits a dominant plane to the sparse 3D point cloud using RANSAC",
+      "A plane-aligned coordinate frame anchors an icosahedron in the reconstructed scene",
+      "The renderer projects the mesh through the recovered camera poses, rasterizes faces in depth order, and stitches the frames into a video",
     ],
     tech: ["Python", "OpenCV", "COLMAP", "NumPy", "RANSAC", "3D Geometry"],
     githubUrl: "https://github.com/PratypartyY2K/CSE_556_project_2",
+    caseStudySlug: "ar-object-rendering-pipeline",
   },
 ];
 
-export const caseStudies: ProjectCaseStudy[] = [
+const caseStudies: ProjectCaseStudy[] = [
   {
     slug: "agent-context-compaction",
     title: "What does an agent lose when its context shrinks by 90%?",
@@ -256,7 +268,7 @@ export const caseStudies: ProjectCaseStudy[] = [
     architecture: [
       "A smaller model summarizes the working history while preserving the original task. In synchronous mode, the agent waits for the summary before continuing.",
       "Asynchronous mode summarizes a saved snapshot while the agent can take one additional turn. At commit, it verifies the saved prefix and keeps the messages added after the snapshot alongside the summary.",
-      "We replayed identical tool observations for each matched case across a no-compaction control and one to four scheduled compactions in each mode. The six histories covered shipment certification and laboratory auditing.",
+      "The evaluation replays the same tool observations for each matched case across a no-compaction control and one to four scheduled compactions in each mode. The six histories cover shipment certification and laboratory auditing.",
     ],
     hardProblems: [
       {
@@ -302,9 +314,9 @@ export const caseStudies: ProjectCaseStudy[] = [
       { label: "Held-out orientations", value: "94% neural classifier accuracy on four classes using the same objects" },
     ],
     architecture: [
-      "COMSOL modeled wood, steel, glass, and plastic. A rigid reference for each geometry helped reduce geometry-related variation in the simulated frequency response.",
-      "One smartphone played a chirp and broadband noise while the second recorded at five orientations. The transmitter and target stayed fixed. The physical dataset included wood, fridge metal, plastic, cloth, and a no-object control.",
-      "We aligned the recordings with the transmitted signal and estimated the channel frequency response, which describes how the measured setup changes the signal across frequencies. It includes direct sound, reflections, and the response of the speaker and microphone.",
+      "COMSOL models wood, steel, glass, and plastic. A rigid reference for each geometry helps reduce geometry-related variation in the simulated frequency response.",
+      "One smartphone plays a chirp and broadband noise while the second records at five orientations. The transmitter and target stay fixed. The physical dataset includes wood, fridge metal, plastic, cloth, and a no-object control.",
+      "The pipeline aligns each recording with the transmitted signal and estimates the channel frequency response. That response captures direct sound, reflections, and the response of the speaker and microphone.",
     ],
     hardProblems: [
       {
@@ -345,8 +357,8 @@ export const caseStudies: ProjectCaseStudy[] = [
     stack: ["C++", "gRPC", "Protobuf", "AWS EC2", "HDFS", "pthreads"],
     impact: [
       {
-        label: "Throughput",
-        value: "7x improvement after isolating reducer lock contention",
+        label: "Measured runtime",
+        value: "About 38 seconds without a barrier versus 6 seconds with one on a large grep input",
       },
       {
         label: "Deployment",
@@ -381,7 +393,7 @@ export const caseStudies: ProjectCaseStudy[] = [
       },
     ],
     results: [
-      "Identified that barrier-off runs could become 6–7x slower than barrier-on runs because the reducer serialized producer progress behind a shared lock.",
+      "Identified that barrier-off runs could become 6–7 times as long as barrier-on runs because the reducer serialized producer progress behind a shared lock.",
       "Found that adding more mapper units did not improve throughput once the single reducer saturated, which changed how I thought about scaling the system.",
       "Narrowed the best-performing configuration toward balanced mapper parallelism and moderate shuffle batch sizes instead of maxing out every concurrency knob.",
     ],
@@ -537,6 +549,73 @@ export const caseStudies: ProjectCaseStudy[] = [
   },
 ];
 
+const projectReviews = [
+  {
+    slug: "faithful-clinical-summarization",
+    whyItMatters: "Discharge-note references varied from concise narratives to long timelines and problem lists. The project tested whether a more consistent target format would help a model generate usable summaries and explored how to check individual claims against source notes.",
+    results: [
+      "Filtering training targets to narrative summaries improved all reported text metrics. ROUGE-1 rose from 0.2541 to 0.2759, and BERTScore F1 rose from 0.8409 to 0.8432.",
+    ],
+    tradeoffs: [
+      "Text similarity scores measure agreement with a reference. The repository treats claim verification and human annotation as a separate evaluation workflow. The reported score gains do not establish clinical accuracy.",
+    ],
+  },
+  {
+    slug: "communication-avoiding-gemm",
+    whyItMatters: "Matrix multiplication performance depends on how much data can be reused before fetching it again. This study compared cache-blocked OpenMP implementations with tiled GPU execution and a full cuBLAS baseline.",
+    results: [
+      "Full cuBLAS peaked near 15 TFLOP/s on the tested RTX A4500. At matrix size 4,096, the tiled path reached about 13.3 TFLOP/s with a tile size of 2,048.",
+    ],
+    tradeoffs: [
+      "Larger tiles improved reuse in the tested configurations, but the best settings varied with matrix size. The roofline analysis used measured bandwidth to help distinguish memory limits from compute limits.",
+    ],
+  },
+  {
+    slug: "distributed-key-value-store",
+    whyItMatters: "The store compares a majority-quorum protocol with a baseline that waits for all replicas. A threaded client measures the cost of read and write coordination under concurrent traffic.",
+    results: [
+      "The benchmark swept deployments with one, three, and five replicas. The scripted EC2 crash experiment stopped one client during the run and logged throughput and p50, p95, and p99 read and write latencies.",
+    ],
+    tradeoffs: [
+      "ABD reads can require a write-back round. This implementation uses physical timestamps, which the repository calls out as a limitation. The blocking baseline is more exposed to slow replicas.",
+    ],
+  },
+  {
+    slug: "app-aware-clipboard",
+    whyItMatters: "A clipboard history tool needs to identify where a clip came from, handle repeated events, and avoid retaining sensitive content by default.",
+    results: [
+      "In-memory history is the default, with optional SQLite storage. Users can disable capture by app, and automated tests cover deduplication, persistence, capture controls, and GUI interactions.",
+    ],
+    tradeoffs: [
+      "Source attribution can be unavailable when the operating system withholds permissions. The app reports an unknown source in that case. Token detection is heuristic.",
+    ],
+  },
+  {
+    slug: "instructblip-image-captioning",
+    whyItMatters: "The toolkit makes it possible to compare a pretrained captioning model with parameter-efficient adaptation under a consistent Flickr8k evaluation protocol.",
+    results: [
+      "The repository provides a zero-shot benchmark for the 1,000-image Karpathy test split and exports captions for greedy and beam decoding. It reports BLEU, ROUGE-L, and CIDEr, with optional SPICE support.",
+    ],
+    tradeoffs: [
+      "Automatic scores provide comparable measurements across runs. Reading generated captions alongside their references helps reveal errors in what the model describes.",
+    ],
+  },
+  {
+    slug: "ar-object-rendering-pipeline",
+    whyItMatters: "To keep a virtual object in the same place as a camera moves, the geometry has to be anchored in reconstructed 3D space and projected using each frame’s camera pose.",
+    results: [
+      "The pipeline places an icosahedron on a plane fitted to a COLMAP point cloud, projects the mesh into each frame, and stitches the overlays into a video.",
+    ],
+    tradeoffs: [
+      "Placement depends on the quality of the supplied reconstruction and on the fitted plane. The pipeline starts with recovered camera poses and sparse geometry.",
+    ],
+  },
+] satisfies Pick<ProjectCaseStudy, "slug" | "whyItMatters" | "results" | "tradeoffs">[];
+
 export const caseStudyMap = Object.fromEntries(
   caseStudies.map((project) => [project.slug, project]),
-) as Record<ProjectSlug, ProjectCaseStudy>;
+) as Partial<Record<ProjectSlug, ProjectCaseStudy>>;
+
+export const projectReviewMap = Object.fromEntries(
+  projectReviews.map((review) => [review.slug, review]),
+) as Partial<Record<ProjectSlug, (typeof projectReviews)[number]>>;
