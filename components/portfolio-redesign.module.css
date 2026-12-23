@@ -293,3 +293,43 @@
 .paperBody dt { font-weight: 650; margin-top: .5rem; }
 .paperBody dd { color: var(--muted); }
 .paperLink { display: inline-block; margin-top: .75rem; font-weight: 650; font-size: .875rem; }
+
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 2rem;
+}
+
+.skillGrid > li {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--ochre);
+  padding-block: .85rem .25rem;
+}
+
+.skillTerms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+
+.skillTerms > li {
+  background: var(--panel);
+  padding: .16rem .5rem;
+  border-radius: .2rem;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.skillExample {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  font-size: .9rem;
+}
+
+.skillExample a { font-weight: 650; }
+
+@media (max-width: 680px) {
+  .skillGrid { grid-template-columns: 1fr; }
+}

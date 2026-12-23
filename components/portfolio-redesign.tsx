@@ -4,14 +4,13 @@ import type { ReactNode } from "react";
 import { educationTimelineItems, experienceTimelineItems, type TimelineItem } from "./experience/ExperienceTimeline";
 import { iotPapers, readingGroups } from "./reading-section";
 import { skills } from "./skills-section";
-import { RedesignThemeToggle } from "./redesign-theme-toggle";
 import { HolocronPreview } from "./holocron-preview";
-import { projectCards, type ProjectCardData, type ProjectCaseStudy } from "@/lib/projects";
+import { RedesignThemeToggle } from "./redesign-theme-toggle";
+import { projectCards, type ProjectCardData, type ProjectCaseStudy, type ProjectSlug } from "@/lib/projects";
 import styles from "./portfolio-redesign.module.css";
 
 const email = "mailto:pratyushkum4@gmail.com";
 const featured = projectCards.filter((project) => project.featured);
-
 type ReadingPaper = (typeof iotPapers)[number] & Partial<Pick<
   (typeof readingGroups)[number]["papers"][number], "topic" | "idea" | "takeaway" | "question"
 >>;
@@ -148,13 +147,31 @@ function Timeline({ items }: { items: TimelineItem[] }) {
   );
 }
 
-const skillProjects: Partial<Record<keyof typeof skills, [string, string]>> = {
-  "Systems & Core Languages": ["mapreduce-framework", "Distributed MapReduce Framework"],
-  "Backend & Distributed Systems": ["mapreduce-framework", "Distributed MapReduce Framework"],
-  "Frameworks & Product Engineering": ["fairshare", "FairShare"],
-  "Frontend & UI": ["holocron-timeline-engine", "Holocron Timeline Engine"],
-  "Delivery, Testing & Observability": ["agent-context-compaction", "Agent Context Compaction"],
-  "Data & Persistence": ["fairshare", "FairShare"],
+const skillProjects: Record<keyof typeof skills, { slug: ProjectSlug; example: string }> = {
+  "Systems & Core Languages": {
+    slug: "mapreduce-framework",
+    example: "Traced a C++ reducer bottleneck through EC2 performance sweeps.",
+  },
+  "Backend & Distributed Systems": {
+    slug: "distributed-key-value-store",
+    example: "Built a quorum-based store and measured tail latency during crash experiments.",
+  },
+  "Frameworks & Product Engineering": {
+    slug: "fairshare",
+    example: "Built expense, ledger, and settlement flows with Spring Boot and Next.js.",
+  },
+  "Frontend & UI": {
+    slug: "holocron-timeline-engine",
+    example: "Built timeline and simulation views for exploring causal dependencies.",
+  },
+  "Delivery, Testing & Observability": {
+    slug: "app-aware-clipboard",
+    example: "Automated regression checks for clipboard capture, privacy controls, and persistence.",
+  },
+  "Data & Persistence": {
+    slug: "holocron-timeline-engine",
+    example: "Used Neo4j to model dependencies and traverse the effects of removing an event.",
+  },
 };
 
 export function RedesignSection({ section }: { section: keyof typeof sectionTitles }) {
@@ -178,14 +195,20 @@ export function RedesignSection({ section }: { section: keyof typeof sectionTitl
         </div>
       )}
       {section === "skills" && (
-        <ul className={styles.rows}>
-          {Object.entries(skills).map(([name, group]) => {
+        <ul className={styles.skillGrid}>
+          {Object.entries(skills).map(([name, { items }]) => {
             const project = skillProjects[name as keyof typeof skills];
+            const card = projectCards.find(({ caseStudySlug }) => caseStudySlug === project.slug);
             return (
               <li key={name}>
                 <h2>{name}</h2>
-                <p>{group.items.join(", ")}</p>
-                {project && <Link href={`/projects/${project[0]}`}>{project[1]}</Link>}
+                <ul className={styles.skillTerms} aria-label="Tools and techniques">
+                  {items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <div className={styles.skillExample}>
+                  <p>{project.example}</p>
+                  {card && <Link href={`/projects/${project.slug}`}>{card.title} <span aria-hidden="true">↗</span></Link>}
+                </div>
               </li>
             );
           })}
